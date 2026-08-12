@@ -1,0 +1,171 @@
+/* --- TAILWIND DIRECTIVES --- */
+/* These 3 lines inject all of Tailwind's utility classes into your app */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- CUSTOM THEME VARIABLES --- */
+/* :root acts as the default (Light Theme) for your entire app */
+:root {
+    /* Primary brand colors */
+    --primary-color: #00008B;
+    --secondary-color: #1E90FF;
+    /* Text and background colors */
+    --text-color: #333;
+    --bg-color: #f9f9f9;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --highlight-color: #4e54c8;
+    --section-bg: #ffffff;
+    /* Special UI element colors */
+    --timeline-line: #e0e0e0;
+    --progress-bg: #f0f0f0;
+    --progress-bar: #4e54c8;
+    /* Shadows for 3D effect */
+    --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --header-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --input-bg: #ffffff;
+    --btn-hover: #8f94fb;
+}
+
+/* When the 'dark-theme' class is added to the body, these variables override the :root ones */
+.dark-theme {
+    --primary-color: #00008B;
+    --secondary-color: #1E90FF;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+    --card-bg: #121212;
+    --border-color: #444444;
+    --highlight-color: #b388ff;
+    --section-bg: #0a0a0a;
+    --timeline-line: #555555;
+    --progress-bg: #444444;
+    --progress-bar: #7c4dff;
+    --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    --header-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    --input-bg: #1a1a1a;
+    --btn-hover: #b388ff;
+}
+
+/* --- RESET & BASE STYLES --- */
+/* Selects all elements and removes default browser margins/padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Smoothly transitions colors when switching between light and dark mode */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, opacity 0.5s;
+}
+
+/* Smooth scrolling for anchor links (e.g., clicking 'About' scrolls smoothly down) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Base font and text colors pulled from your variables */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+}
+
+/* Removes underlines from links and sets them to your primary color */
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* Removes bullet points from lists */
+ul {
+    list-style: none;
+}
+
+/* Ensures images never break out of their containers */
+img {
+    max-width: 100%;
+}
+
+/* --- ANIMATIONS --- */
+/* Defines an animation that fades an element in from invisible (0) to fully visible (1) */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fades in and slides up */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slides in from the left */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Fades in and slides from the right */
+@keyframes fadeInRight {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Expands horizontally from center */
+@keyframes scaleIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* Bouncing animation for the scroll-down arrow */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+    40% { transform: translateY(-20px) translateX(-50%); }
+    60% { transform: translateY(-10px) translateX(-50%); }
+}
+
+/* Downward moving arrow animation */
+@keyframes scrollDown {
+    0% {
+        opacity: 0;
+        transform: rotate(-45deg) translate(0, 0);
+    }
+    50% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: rotate(-45deg) translate(-10px, 10px);
+    }
+}
+
+/* Keep the rest of your custom layout classes intact so your site looks exactly as you designed it */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-header { text-align: center; margin-bottom: 40px; }
+.section-header h2 { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary-color); animation: fadeInUp 0.8s ease-out; }
+.underline { height: 4px; width: 60px; background: var(--secondary-color); margin: 0 auto; animation: scaleIn 0.8s ease-out 0.3s both; }
+section { padding: 80px 0; background-color: var(--section-bg); }
+section:nth-child(odd) { background-color: var(--bg-color); }
+.btn { display: inline-block; padding: 12px 25px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: none; text-align: center; }
+.primary-btn { background: var(--primary-color); color: white; }
+.primary-btn:hover { background: var(--btn-hover); transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+.secondary-btn { background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+.secondary-btn:hover { background: var(--primary-color); color: white; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+.small-btn { padding: 8px 15px; font-size: 0.9rem; }
+.highlight { color: var(--highlight-color); }
